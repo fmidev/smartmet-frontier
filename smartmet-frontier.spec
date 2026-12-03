@@ -2,7 +2,7 @@
 %define RPMNAME smartmet-%{BINNAME}
 Summary: frontier
 Name: %{RPMNAME}
-Version: 26.11.13
+Version: 26.12.3
 Release: 1%{?dist}.fmi
 License: MIT
 Group: Development/Libraries
@@ -23,21 +23,21 @@ BuildRequires: rpm-build
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
-BuildRequires: smartmet-library-gis-devel >= 26.10.16
-BuildRequires: smartmet-library-macgyver-devel >= 26.10.16
-BuildRequires: smartmet-library-newbase-devel >= 26.10.16
-BuildRequires: smartmet-library-trax-devel >= 26.10.16
+BuildRequires: smartmet-library-gis-devel >= 26.12.3
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
+BuildRequires: smartmet-library-newbase-devel >= 26.12.3
+BuildRequires: smartmet-library-trax-devel >= 26.12.3
 BuildRequires: geos313
-BuildRequires: smartmet-library-woml >= 26.10.17
+BuildRequires: smartmet-library-woml >= 26.12.3
 BuildRequires: libconfig17-devel >= 1.7.3
 BuildRequires: cairo-devel
 BuildRequires: xerces-c-devel
 BuildRequires: xqilla-devel
 Requires: smartmet-fonts
-Requires: smartmet-library-macgyver >= 26.10.17
-Requires: smartmet-library-newbase >= 26.10.17
-Requires: smartmet-library-trax >= 26.10.17
-Requires: smartmet-library-woml >= 26.10.17
+Requires: smartmet-library-macgyver >= 26.12.3
+Requires: smartmet-library-newbase >= 26.12.3
+Requires: smartmet-library-trax >= 26.12.3
+Requires: smartmet-library-woml >= 26.12.3
 Requires: cairo
 Requires: libconfig17 >= 1.7.3
 Requires: %{smartmet_boost}-program-options
@@ -47,7 +47,7 @@ Requires: %{smartmet_boost}-system
 Provides: frontier
 Obsoletes: smartmet-frontier-devel
 #TestRequires: gcc-c++
-#TestRequires: smartmet-library-macgyver-devel >= 26.10.16
+#TestRequires: smartmet-library-macgyver-devel >= 26.12.3
 #TestRequires: ImageMagick
 #TestRequires: bc
 #TestRequires: coreutils
@@ -77,6 +77,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man1/frontier.1.gz
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
+- Repackaged due to the ABI change of the date library in macgyver
+
 * Fri Nov 13 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.13-1.fmi
 - Added includes no longer provided indirectly by SmartMet library headers
 
